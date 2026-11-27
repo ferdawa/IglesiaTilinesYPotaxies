@@ -71,6 +71,9 @@ body {
 }
 
 #marquee {
+    width: 80%;
+    margin-left: 20%;
+    box-sizing: border-box;
     text-align: center;
     color: #de94eb;
     font-size: 44px;
