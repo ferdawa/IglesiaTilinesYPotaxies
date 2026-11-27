@@ -1,11 +1,11 @@
 (() => {
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
   const links = [
-    ["index.html", "mrrp meow nya"],
+    ["index.html", "Religión", true],
     ["sobre-la-iglesia.html", "sobre la iglesia Bv"],
-    ["clipazos.html", "clipazos"],
+    ["clipazos.html", "Clipazos"],
     ["miembros.html", "Miembros"],
-    ["iglesia.html", "Religión", true],
+    ["recuerdos.html", "Recuerdos"],
   ];
 
   const rows = links

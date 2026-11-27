@@ -81,6 +81,18 @@ body {
     text-shadow: -1px 0 5px #9f23b6, 0 1px 5px #9f23b6, 1px 0 5px #9f23b6, 0 -1px 5px #9f23b6;
 }
 
+.contenido-pagina {
+    width: 80%;
+    margin-left: 20%;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.contenido-pagina img {
+    max-width: 100%;
+    height: auto;
+}
+
 #navbox {
     height: 212px;
     background: var(--negro);
@@ -113,7 +125,8 @@ tr, td {
     box-shadow: 10px 10px 25px #000;
     }
 
-#caja_central video {
+#caja_central video,
+.contenido-pagina video {
     display: block;
     width: 400px;
     max-width: 100%;
