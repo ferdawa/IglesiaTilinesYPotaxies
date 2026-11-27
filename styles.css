@@ -1,0 +1,133 @@
+:root {
+    --naranjo: #E9967A;
+    --amarillo: #FFFF00;
+    --morado: #800080;
+    --gris: #696969;
+    --naranja-rojizo: #FF4500;
+    --rojo-anaranjado: #FF6347;
+    --rojo: #FF0000; 
+    --rojo-oscuro: #8B0000; 
+    --piel: #D19477;
+    --verde: #20d668;
+    --negro: #0d100d;
+    --blanco: #ffffff;
+    --celeste: #5bebff;
+    --rosado:#ff5baa;
+    --azul:#5b68ff;
+    --moradocute:#de94eb;
+    
+    
+    --texto:#6be6cb;
+    --fondo:#000000;
+    --primario:#ffff00;
+    --secundario:#20d668;
+    --accent:#800080;
+    --accent2:#1818EC;
+
+}
+
+
+*, body, a, a:hover {cursor: url('cursors/alien.gif'), auto;}
+
+.destacado {
+    color: var(--amarillo); 
+    font-size: 30px;
+}
+
+body {
+    background-color: var(--negro);
+    background-image: url('fondo.webp');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    font-family: "Times New Roman", serif;
+    font-size: 26px;
+    color: var(--blanco);
+    font-weight: bold;
+    text-align: center;
+}
+
+#sidebar {
+    height: 100%;
+    width: 20%; /*ancho de la barra */
+    box-sizing: border-box;
+    background: var(--rojo-oscuro);
+    background-attachment: local;
+    text-align: center;
+    border-right: 5px ridge var(--naranja-rojizo);
+    margin: auto;
+    top: 0px;
+    left: 0px;
+    float: left;
+    padding-top: 15px ;
+    overflow: hidden;
+    position: fixed; /* Fija la barra de navegación en su lugar */
+    box-shadow: 10px 0px 25px #f25bff;
+}
+
+#header {
+    font-size: 48px; /* Aplica el estilo específico al elemento con ID "header" */
+}
+
+#marquee {
+    text-align: center;
+    color: #de94eb;
+    font-size: 44px;
+    font-weight: bold;
+    text-shadow: -1px 0 5px #9f23b6, 0 1px 5px #9f23b6, 1px 0 5px #9f23b6, 0 -1px 5px #9f23b6;
+}
+
+#navbox {
+    height: 212px;
+    background: var(--negro);
+    border: 5px outset var(--azul);
+    padding: 5px;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+}
+
+tr, td {
+    width: 100%;
+    border: 2px outset var(--verde);
+    border-collapse: collapse;
+}
+
+#caja_central {
+    width: 600px;
+    background-attachment: local;
+    text-align: center;
+    border: 5px outset #69e6cb;
+    margin-top: 25px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 50px;
+    padding: 15px;
+    position: relative;
+    box-shadow: 10px 10px 25px #000;
+    }
+
+#caja_central video {
+    display: block;
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+#sidebar a {
+    font-size: 20px;
+    color: var(--verde);
+    text-align: center;
+    transition: background 0.5s;
+}
+
+#sidebar a:hover {
+    color: #de94eb;
+
+    text-shadow: -1px 0 5px #9f23b6, 0 1px 5px #9f23b6, 1px 0 5px #9f23b6, 0 -1px 5px #9f23b6;
+}
+
