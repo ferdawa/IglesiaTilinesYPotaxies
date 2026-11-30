@@ -1,29 +1,39 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFF00" />
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <link rel="icon" type="image/x-icon" href="egg.png" />
-    <meta name="theme-color" content="var(--amarillo)" />
     <title>CLIPAZOS</title>
     <script src="sidebar.js" defer></script>
     <script src="iglesia.js" defer></script>
   </head>
   <body>
-    <div id="marquee"><marquee behavior="alternate">clipazos</marquee></div>
-    <main class="contenido-pagina">
-      <p>clip 1:</p>
-      <video controls>
-        <source src="videos/empujanac.mp4" type="video/mp4" />
-        Tu navegador no puede reproducir este video.
-      </video>
-      <p>clip 2:</p>
-      <video controls>
-        <source src="videos/saltoalonso.mp4" type="video/mp4" />
-        Tu navegador no puede reproducir este video.
-        </video>
-    </main>
+    <div id="site-shell">
+      <header id="cabecera"></header>
+      <div id="sprite-strip" aria-hidden="true"></div>
+      <div class="layout">
+        <aside class="left-column">
+          <nav id="menu" class="lateral menu-box" aria-label="Menú principal"></nav>
+          <button id="back-button" class="deco" type="button">← volver atrás</button>
+        </aside>
+        <main class="principal">
+          <h1 class="page-title">clipazos</h1>
+          <p>clip 1:</p>
+          <video controls>
+            <source src="videos/empujanac.mp4" type="video/mp4" />
+            Tu navegador no puede reproducir este video.
+          </video>
+          <p>clip 2:</p>
+          <video controls>
+            <source src="videos/saltoalonso.mp4" type="video/mp4" />
+            Tu navegador no puede reproducir este video.
+          </video>
+        </main>
+        <aside id="decoracion" class="right-column" aria-label="Decoración"></aside>
+      </div>
+    </div>
   </body>
 </html>

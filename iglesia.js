@@ -2,15 +2,10 @@ var sparks = 75; // how many sparks per clicksplosion
 var speed = 33; // how fast - smaller is faster
 var bangs = 5; // how many can be launched simultaneously (note that using too many can slow the script down)
 var colours = new Array(
-  "#03f",
-  "#f03",
-  "#0e0",
-  "#93f",
-  "#0cf",
-  "#f93",
-  "#f0c",
+  "#FFFF00",
+  "#5BEBFF",
+  "#20D668",
 );
-//                     blue    red     green   purple  cyan    orange  pink
 var intensity = new Array();
 var Xpos = new Array();
 var Ypos = new Array();
@@ -25,13 +20,7 @@ var sleft = (sdown = 0);
 var count = 0;
 
 function addLoadEvent(funky) {
-  var oldonload = window.onload;
-  if (typeof oldonload != "function") window.onload = funky;
-  else
-    window.onload = function () {
-      if (oldonload) oldonload();
-      funky();
-    };
+  window.addEventListener("load", funky);
 }
 
 addLoadEvent(clicksplode);
@@ -39,9 +28,9 @@ addLoadEvent(clicksplode);
 function clicksplode() {
   if (document.getElementById) {
     var i, j;
-    window.onscroll = set_scroll;
-    window.onresize = set_width;
-    document.onclick = eksplode;
+    window.addEventListener("scroll", set_scroll);
+    window.addEventListener("resize", set_width);
+    document.addEventListener("click", eksplode);
     set_width();
     set_scroll();
     for (i = 0; i < bangs; i++)
@@ -136,18 +125,6 @@ function set_width() {
       sw_min = self.innerWidth;
     if (self.innerHeight > 0 && self.innerHeight < sh_min)
       sh_min = self.innerHeight;
-  }
-  if (document.body.clientWidth) {
-    if (
-      document.body.clientWidth > 0 &&
-      document.body.clientWidth < sw_min
-    )
-      sw_min = document.body.clientWidth;
-    if (
-      document.body.clientHeight > 0 &&
-      document.body.clientHeight < sh_min
-    )
-      sh_min = document.body.clientHeight;
   }
   if (sw_min == 999999 || sh_min == 999999) {
     sw_min = 800;

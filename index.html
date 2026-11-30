@@ -1,29 +1,44 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFF00" />
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <link rel="icon" type="image/x-icon" href="egg.png" />
-    <meta name="theme-color" content="var(--amarillo)" />
     <title>IGLESIA</title>
     <script src="sidebar.js" defer></script>
     <script src="iglesia.js" defer></script>
   </head>
   <body>
-    <div id="marquee"><marquee behavior="alternate">iglesia!!!!</marquee></div>
-
-    <div id="caja_central">
-      <br />
-      <p>sean bienvenides todes a la glesia</p>
-      <br />
-      <video width="320" height="240" controls>
-        <source src="bienvenides.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <br />
-      <br />
+    <div id="site-shell">
+      <header id="cabecera"></header>
+      <div id="sprite-strip" aria-hidden="true"></div>
+      <div class="layout">
+        <aside class="left-column">
+          <nav id="menu" class="lateral menu-box" aria-label="Menú principal"></nav>
+          <button id="back-button" class="deco" type="button">← volver atrás</button>
+        </aside>
+        <main class="principal">
+          <section id="caja_central" class="destacada">
+            <h1 class="welcome-title">sean bienvenides todes a la glesia</h1>
+            <video width="320" height="240" controls>
+              <source src="bienvenides.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </section>
+          <section class="destacada">
+            <h2 class="box-title">guía del sitio</h2>
+            <ul class="guide-list">
+              <li><a href="sobre-la-iglesia.html">sobre la iglesia Bv</a>: la historia de cómo empezó esta glesia.</li>
+              <li><a href="clipazos.html">Clipazos</a>: momentos tan importantes que merecen repetición.</li>
+              <li><a href="miembros.html">Miembros</a>: conoce al distinguido elenco de la glesia.</li>
+              <li><a href="recuerdos.html">Recuerdos</a>: recuerdos para no olvidar (aunque lo intentemos).</li>
+            </ul>
+          </section>
+        </main>
+        <aside id="decoracion" class="right-column" aria-label="Decoración"></aside>
+      </div>
     </div>
   </body>
 </html>

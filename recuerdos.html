@@ -1,21 +1,31 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFF00" />
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <link rel="icon" type="image/x-icon" href="egg.png" />
-    <meta name="theme-color" content="var(--amarillo)" />
     <title>RECUERDOS</title>
     <script src="sidebar.js" defer></script>
     <script src="iglesia.js" defer></script>
   </head>
   <body>
-    <div id="marquee"><marquee behavior="alternate">Recuerdos</marquee></div>
-    <main class="contenido-pagina">
-      <p>bueno este es de cuando el carlos dijo hagamos la casa en forma de nazi y cada esquina una casa el carlos es muy chistoso a veces</p>
-      <img src="Imagenes/recuerdos/minecraftnazi.png" alt="casa-nazi" />
-    </main>
+    <div id="site-shell">
+      <header id="cabecera"></header>
+      <div id="sprite-strip" aria-hidden="true"></div>
+      <div class="layout">
+        <aside class="left-column">
+          <nav id="menu" class="lateral menu-box" aria-label="Menú principal"></nav>
+          <button id="back-button" class="deco" type="button">← volver atrás</button>
+        </aside>
+        <main class="principal">
+          <h1 class="page-title">Recuerdos</h1>
+          <p>bueno este es de cuando el carlos dijo hagamos la casa en forma de nazi y cada esquina una casa el carlos es muy chistoso a veces</p>
+          <span class="marco"><img src="Imagenes/recuerdos/minecraftnazi.png" alt="casa-nazi" /></span>
+        </main>
+        <aside id="decoracion" class="right-column" aria-label="Decoración"></aside>
+      </div>
+    </div>
   </body>
 </html>

@@ -1,21 +1,33 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFF00" />
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <link rel="icon" type="image/x-icon" href="egg.png" />
-    <meta name="theme-color" content="var(--amarillo)" />
     <title>SOBRE LA IGLESIA</title>
     <script src="sidebar.js" defer></script>
     <script src="iglesia.js" defer></script>
   </head>
   <body>
-    <div id="marquee"><marquee behavior="alternate">sobre la iglesia Bv</marquee></div>
-    <p>el server empezo llamandose "ya veo" y se mandaba este meme</p>
-    <img src="Imagenes/yaveo.png" alt="yaveo" />
-    <p>despues el server evoluciono en una iglesia ❤️
-</p>
+    <div id="site-shell">
+      <header id="cabecera"></header>
+      <div id="sprite-strip" aria-hidden="true"></div>
+      <div class="layout">
+        <aside class="left-column">
+          <nav id="menu" class="lateral menu-box" aria-label="Menú principal"></nav>
+          <button id="back-button" class="deco" type="button">← volver atrás</button>
+        </aside>
+        <main class="principal">
+          <h1 class="page-title">sobre la iglesia Bv</h1>
+          <p>el server empezo llamandose "ya veo" y se mandaba este meme</p>
+          <span class="marco"><img src="Imagenes/yaveo.png" alt="yaveo" /></span>
+          <p>despues el server evoluciono en una iglesia ❤️
+          </p>
+        </main>
+        <aside id="decoracion" class="right-column" aria-label="Decoración"></aside>
+      </div>
+    </div>
   </body>
 </html>
