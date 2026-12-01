@@ -30,7 +30,7 @@
     .join("");
 
   cabecera.innerHTML = `
-    <img class="header-beluga" src="gifs/beluga.gif" alt="" />
+    <img class="header-beluga" src="gifs/luce.gif" alt="" />
     <h1 class="site-title">tilines y potaxies</h1>
     <p class="header-real">real</p>
     <div id="marquee"><marquee behavior="alternate">iglesia!!!!</marquee></div>
@@ -46,8 +46,10 @@
     <div class="sprite-set">
       <img src="gifs/beluga.gif" alt="" />
       <img src="gifs/th_flashing_tilin.gif" alt="" />
-      <img src="gifs/wayneback.gif" alt="" />
+      <img src="gifs/beluga_ugly.gif" alt="" />
       <img src="gifs/th_flashing_tilin.gif" alt="" />
+      <img src="gifs/beluga_glow.gif" alt="" />
+      <img src="gifs/cross.gif" alt="" />
     </div>
   `;
   spriteStrip.innerHTML = `<div class="sprite-track">${spriteSet}${spriteSet}</div>`;
