@@ -471,6 +471,89 @@ hr.punteado {
     color: #fff;
 }
 
+.guestbook-form {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.guestbook-form label {
+    color: var(--celeste);
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+    width: 100%;
+    padding: 9px;
+    border: 2px inset var(--celeste);
+    border-radius: 0;
+    background: #080808;
+    color: #fff;
+    font: inherit;
+}
+
+.guestbook-form input:focus-visible,
+.guestbook-form textarea:focus-visible {
+    outline: 2px solid var(--amarillo);
+    outline-offset: 2px;
+}
+
+.guestbook-form textarea {
+    resize: vertical;
+}
+
+.guestbook-submit {
+    justify-self: start;
+    color: var(--amarillo);
+    font: inherit;
+}
+
+.guestbook-submit:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.guestbook-status {
+    margin: 4px 0;
+    color: var(--celeste);
+}
+
+.guestbook-entries {
+    margin-top: 24px;
+}
+
+.guestbook-comments {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guestbook-entry {
+    padding: 12px;
+    border: 1px dashed var(--verde);
+    overflow-wrap: anywhere;
+}
+
+.guestbook-entry h3 {
+    display: inline;
+    margin: 0 8px 0 0;
+    color: var(--amarillo);
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.guestbook-entry time {
+    color: var(--celeste);
+    font-size: 0.8rem;
+}
+
+.guestbook-entry p {
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+}
+
 @media (max-width: 999px) and (min-width: 800px) {
     #site-shell {
         padding-right: 14px;

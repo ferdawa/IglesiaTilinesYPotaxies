@@ -16,6 +16,7 @@
     ["clipazos.html", "Clipazos"],
     ["miembros.html", "Miembros"],
     ["recuerdos.html", "Recuerdos"],
+    ["libro-de-visitas.html", "Libro de visitas"],
   ];
 
   const rows = links
@@ -60,7 +61,7 @@
       <div class="decor-content">
         <div class="marco button-placeholder"><!-- AGREGAR GIF AQUÍ --></div>
         <div class="marco button-placeholder"><!-- AGREGAR GIF AQUÍ --></div>
-        <a class="blinkie guestbook-link" href="#libro-de-visitas">libro<br />de visitas</a>
+        <a class="blinkie guestbook-link" href="libro-de-visitas.html">libro<br />de visitas</a>
       </div>
     </section>
     <section class="lateral decor-box" aria-labelledby="placeholder-one-title">
@@ -70,8 +71,7 @@
     <section class="lateral decor-box" aria-labelledby="visits-title">
       <span class="etiqueta" id="visits-title">visitas</span>
       <div class="decor-content visit-counter">
-        <span id="visits-counter" aria-live="polite"></span>
-        <small>en este navegador</small>
+        <span id="visits-counter" aria-live="polite">…</span>
       </div>
     </section>
     <section class="lateral decor-box" aria-label="Espacio para contenido futuro">
@@ -84,13 +84,21 @@
   const visitsCounter = document.getElementById("visits-counter");
   if (!visitsCounter) throw new Error("No se pudo crear el contador de visitas.");
 
-  const previousVisits = Number(window.localStorage.getItem("iglesia-visits"));
-  const visits =
-    Number.isSafeInteger(previousVisits) && previousVisits >= 0
-      ? previousVisits + 1
-      : 1;
-  window.localStorage.setItem("iglesia-visits", String(visits));
-  visitsCounter.textContent = String(visits);
+  fetch("/api/visits", { method: "POST" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`El contador respondió ${response.status}.`);
+      return response.json();
+    })
+    .then(({ visits }) => {
+      if (!Number.isSafeInteger(visits) || visits < 0) {
+        throw new Error("El contador devolvió un valor inválido.");
+      }
+      visitsCounter.textContent = String(visits);
+    })
+    .catch((error) => {
+      console.error("No se pudo actualizar el contador de visitas.", error);
+      visitsCounter.textContent = "no disponible";
+    });
 
   backButton.addEventListener("click", () => {
     if (window.history.length > 1) window.history.back();

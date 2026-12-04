@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFF00" />
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+    <link rel="icon" type="image/x-icon" href="egg.png" />
+    <title>Libro de visitas - IGLESIA</title>
+    <script src="sidebar.js" defer></script>
+    <script src="iglesia.js" defer></script>
+    <script src="guestbook.js" defer></script>
+  </head>
+  <body>
+    <div id="site-shell">
+      <header id="cabecera"></header>
+      <div id="sprite-strip" aria-hidden="true"></div>
+      <div class="layout">
+        <aside class="left-column">
+          <nav id="menu" class="lateral menu-box" aria-label="Menú principal"></nav>
+          <button id="back-button" class="deco" type="button">← volver atrás</button>
+        </aside>
+        <main class="principal">
+          <section class="destacada">
+            <h1 class="page-title">libro de visitas</h1>
+            <p>deja tu nombre y un mensajito para la crew :v</p>
+            <form id="guestbook-form" class="guestbook-form">
+              <label for="guestbook-name">nombre</label>
+              <input
+                id="guestbook-name"
+                name="name"
+                type="text"
+                maxlength="40"
+                autocomplete="name"
+                required
+              />
+              <label for="guestbook-message">mensaje</label>
+              <textarea
+                id="guestbook-message"
+                name="message"
+                rows="5"
+                maxlength="1000"
+                required
+              ></textarea>
+              <button class="deco guestbook-submit" type="submit">firmar el libro</button>
+              <p id="guestbook-form-status" class="guestbook-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="destacada guestbook-entries" aria-labelledby="guestbook-entries-title">
+            <h2 class="box-title" id="guestbook-entries-title">mensajes de la crew</h2>
+            <p id="guestbook-list-status" class="guestbook-status" role="status" aria-live="polite">
+              cargando mensajes...
+            </p>
+            <ol id="guestbook-comments" class="guestbook-comments"></ol>
+          </section>
+        </main>
+        <aside id="decoracion" class="right-column" aria-label="Decoración"></aside>
+      </div>
+    </div>
+  </body>
+</html>

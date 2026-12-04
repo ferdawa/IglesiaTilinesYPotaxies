@@ -1,0 +1,9 @@
+.git/
+.assetsignore
+functions/
+migrations/
+node_modules/
+src/
+state/
+wrangler.jsonc
+wrangler.toml

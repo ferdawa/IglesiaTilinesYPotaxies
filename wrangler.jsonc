@@ -1,0 +1,17 @@
+{
+  "name": "iglesiatilinesypotaxies",
+  "compatibility_date": "2026-12-01",
+  "main": "./src/index.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "iglesia-db",
+      "database_id": "ac4337ab-ebe7-44ac-86fe-efd26f2fe036"
+    }
+  ]
+}
