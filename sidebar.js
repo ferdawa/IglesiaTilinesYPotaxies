@@ -42,18 +42,18 @@
     '<img src="gifs/wayneback.gif" alt="ir atras" />',
   );
 
-  const spriteSet = `
-    <div class="sprite-set">
-      <img src="gifs/beluga.gif" alt="" />
-      <img src="gifs/th_flashing_tilin.gif" alt="" />
-      <img src="gifs/beluga_ugly.gif" alt="" />
-      <img src="gifs/th_flashing_tilin.gif" alt="" />
-      <img src="gifs/beluga_glow.gif" alt="" />
-      <img src="gifs/cross.gif" alt="" />
+  spriteStrip.innerHTML = `
+    <div class="sprite-track">
+      <div class="sprite-set">
+        <img src="gifs/beluga.gif" alt="" />
+        <img src="gifs/th_flashing_tilin.gif" alt="" />
+        <img src="gifs/beluga_ugly.gif" alt="" />
+        <img src="gifs/th_flashing_tilin.gif" alt="" />
+        <img src="gifs/beluga_glow.gif" alt="" />
+        <img src="gifs/cross.gif" alt="" />
+      </div>
     </div>
   `;
-  spriteStrip.innerHTML = `<div class="sprite-track">${spriteSet}${spriteSet}</div>`;
-
   decoracion.innerHTML = `
     <section class="lateral decor-box" aria-labelledby="buttons-title">
       <span class="etiqueta" id="buttons-title">botones</span>
@@ -63,32 +63,34 @@
         <a class="blinkie guestbook-link" href="#libro-de-visitas">libro<br />de visitas</a>
       </div>
     </section>
-    <section class="lateral decor-box" aria-labelledby="updates-title">
-      <span class="etiqueta" id="updates-title">actualizaciones</span>
-      <div class="decor-content scroll">
-        <ul class="updates-list">
-          <li><time datetime="2026-11-30">30/11/2026</time>: rediseño del sitio</li>
-        </ul>
+    <section class="lateral decor-box" aria-labelledby="placeholder-one-title">
+      <span class="etiqueta" id="placeholder-one-title">placeholder</span>
+      <div class="decor-content placeholder-content">próximamente</div>
+    </section>
+    <section class="lateral decor-box" aria-labelledby="visits-title">
+      <span class="etiqueta" id="visits-title">visitas</span>
+      <div class="decor-content visit-counter">
+        <span id="visits-counter" aria-live="polite"></span>
+        <small>en este navegador</small>
       </div>
     </section>
-    <section class="lateral decor-box" aria-labelledby="pending-title">
-      <span class="etiqueta" id="pending-title">pendientes</span>
-      <div class="decor-content">
-        <ul class="pending-list">
-          <li><del>agregar decoración</del></li>
-          <li><del>ordenar las páginas</del></li>
-        </ul>
-      </div>
-    </section>
-    <section class="lateral decor-box stickers-box" aria-labelledby="stickers-title">
-      <span class="etiqueta" id="stickers-title">stickers</span>
-      <div class="sticker-tray">
-        <div class="sticker" aria-label="Espacio para sticker"><!-- AGREGAR GIF AQUÍ --></div>
-        <div class="sticker" aria-label="Espacio para sticker"><!-- AGREGAR GIF AQUÍ --></div>
-      </div>
+    <section class="lateral decor-box" aria-label="Espacio para contenido futuro">
+      <span class="etiqueta">placeholder</span>
+      <div class="decor-content placeholder-content">próximamente</div>
     </section>
     <button class="deco crt-button" id="crt-button" type="button" aria-pressed="false">CRT: apagado</button>
   `;
+
+  const visitsCounter = document.getElementById("visits-counter");
+  if (!visitsCounter) throw new Error("No se pudo crear el contador de visitas.");
+
+  const previousVisits = Number(window.localStorage.getItem("iglesia-visits"));
+  const visits =
+    Number.isSafeInteger(previousVisits) && previousVisits >= 0
+      ? previousVisits + 1
+      : 1;
+  window.localStorage.setItem("iglesia-visits", String(visits));
+  visitsCounter.textContent = String(visits);
 
   backButton.addEventListener("click", () => {
     if (window.history.length > 1) window.history.back();
@@ -108,31 +110,5 @@
   setCrt(window.localStorage.getItem("iglesia-crt") === "true");
   crtButton.addEventListener("click", () => {
     setCrt(!document.body.classList.contains("crt"));
-  });
-
-  document.querySelectorAll(".sticker").forEach((sticker) => {
-    let startX = 0;
-    let startY = 0;
-    let offsetX = 0;
-    let offsetY = 0;
-
-    sticker.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      startX = event.clientX;
-      startY = event.clientY;
-      offsetX = Number.parseFloat(sticker.dataset.x || "0");
-      offsetY = Number.parseFloat(sticker.dataset.y || "0");
-      sticker.setPointerCapture(event.pointerId);
-    });
-
-    sticker.addEventListener("pointermove", (event) => {
-      if (!sticker.hasPointerCapture(event.pointerId)) return;
-      const x = offsetX + event.clientX - startX;
-      const y = offsetY + event.clientY - startY;
-      sticker.dataset.x = String(x);
-      sticker.dataset.y = String(y);
-      sticker.style.setProperty("--drag-x", `${x}px`);
-      sticker.style.setProperty("--drag-y", `${y}px`);
-    });
   });
 })();

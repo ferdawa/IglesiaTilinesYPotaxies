@@ -145,6 +145,7 @@ img, video {
     overflow: hidden;
     border-top: 1px dotted var(--verde);
     border-bottom: 1px dotted var(--verde);
+    container-type: inline-size;
 }
 
 .sprite-track {
@@ -153,7 +154,7 @@ img, video {
     align-items: center;
     gap: 24px;
     padding: 5px 0;
-    animation: sprite-scroll 18s linear infinite;
+    animation: sprite-scroll 18s ease-in-out infinite alternate;
 }
 
 .sprite-set {
@@ -169,7 +170,7 @@ img, video {
 }
 
 @keyframes sprite-scroll {
-    to { transform: translateX(-50%); }
+    to { transform: translateX(calc(100cqw - 100%)); }
 }
 
 .layout {
@@ -339,16 +340,6 @@ img, video {
     content: "⇁ ";
 }
 
-.updates-list li::before {
-    color: var(--verde);
-    content: "☆☆ ";
-}
-
-.pending-list li::before {
-    color: var(--verde);
-    content: "❤ ";
-}
-
 .decor-box {
     position: relative;
     margin: 5px 0 6px;
@@ -364,6 +355,34 @@ img, video {
 .decor-content {
     font-size: 10pt;
     overflow-wrap: anywhere;
+}
+
+.placeholder-content {
+    display: grid;
+    min-height: 48px;
+    place-items: center;
+    border: 1px dashed var(--verde);
+    color: var(--celeste);
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.visit-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--celeste);
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.visit-counter #visits-counter {
+    color: var(--amarillo);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.visit-counter small {
+    font-size: 0.7rem;
 }
 
 .decor-content .marco {
@@ -405,43 +424,6 @@ img, video {
 @keyframes guestbook-blink {
     from { opacity: 1; }
     to { opacity: 0.55; }
-}
-
-.sticker-tray {
-    display: flex;
-    justify-content: space-around;
-    gap: 5px;
-    margin-top: 8px;
-}
-
-.sticker {
-    display: flex;
-    width: 58px;
-    height: 48px;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border: 1px dashed var(--verde);
-    cursor: move;
-    touch-action: none;
-    transform: translate(var(--drag-x, 0), var(--drag-y, 0));
-}
-
-.sticker:hover {
-    border-style: solid;
-}
-
-.sticker img {
-    max-width: 100%;
-    max-height: 100%;
-}
-
-.sticker:hover img {
-    animation: sticker-bounce 300ms ease-in-out infinite alternate;
-}
-
-@keyframes sticker-bounce {
-    to { transform: translateY(-4px); }
 }
 
 .right-column .scroll ul {
@@ -535,10 +517,6 @@ hr.punteado {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
-    }
-
-    .stickers-box {
-        display: none;
     }
 }
 
